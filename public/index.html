@@ -116,14 +116,20 @@
     <div class="wishes-in">
       <div>
         <h2 id="wish-title">Hang a wish</h2>
-        <p>Everyone who visits can read it.</p>
+        <p>Everyone who visits can read it.<span class="email-only" hidden> Add email addresses to send it to someone's inbox too, with its sound. Addresses are never shown.</span></p>
         <form id="wish-form">
           <label for="name">Your name</label>
           <input id="name" name="name" maxlength="24" autocomplete="given-name" required>
+          <div class="email-only" hidden>
+          <label for="from">From: your email</label>
+          <input id="from" name="from" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+          <label for="to">To: their email</label>
+          <input id="to" name="to" type="email" maxlength="254" autocomplete="off" placeholder="friend@example.com">
+          </div>
           <label for="text">Your wish</label>
           <textarea id="text" name="text" maxlength="140" required aria-describedby="left"></textarea>
           <small id="left">140 characters left</small>
-          <small id="attached">Want music with it? Record a tune on the soundboard first.</small>
+          <small id="attached"></small>
           <button class="btn">Hang my wish</button>
           <p id="wish-result" role="status"></p>
         </form>
@@ -139,6 +145,10 @@
 <footer>
   <p id="countdown"></p>
   <p>Your browser makes every sound as you play. The carols are traditional and in the public domain.</p>
+  <div class="credit">
+    <svg viewBox="0 0 240 20" aria-hidden="true"><path stroke="#f2c14e" stroke-width="1.5" d="M0 10h100M140 10h100"/><path fill="#f2c14e" d="m120 0 2.6 7.4L130 10l-7.4 2.6L120 20l-2.6-7.4L110 10l7.4-2.6z"/></svg>
+    <p>Designed and built by <strong>MD SHAHED KHAN</strong></p>
+  </div>
 </footer>
 
 <section class="player" aria-label="Music player">

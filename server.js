@@ -9,7 +9,7 @@ import * as wishes from "./api/wishes.js";
 
 const PUBLIC = fileURLToPath(new URL("./public", import.meta.url));
 const API = { "/api/plays": plays, "/api/wishes": wishes };
-const MAX_BODY = 64_000;
+const MAX_BODY = 2_500_000; // room for a wish with its sound file
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -63,6 +63,11 @@ export const server = createServer(async (req, res) => {
 });
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  try {
+    process.loadEnvFile(); // email settings, if there is a .env file
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   const port = Number(process.env.PORT) || 5500;
   server.listen(port, "127.0.0.1", () => console.log(`Christmas Land is open at http://localhost:${port}`));
 }

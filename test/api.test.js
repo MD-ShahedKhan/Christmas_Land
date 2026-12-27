@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { createServer } from "node:http";
+import { createServer as createSocket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
@@ -15,7 +16,7 @@ const post = (path, body) => fetch(base + path, { method: "POST", body: typeof b
 const wish = (extra) => ({ name: "Mina", text: "Snow for everyone", ...extra });
 
 before(async () => {
-  for (const key of ["VERCEL", "KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]) delete process.env[key];
+  for (const key of ["VERCEL", "KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "MAIL_USER", "MAIL_PASSWORD", "MAIL_HOST", "MAIL_PORT"]) delete process.env[key];
   folder = await mkdtemp(join(tmpdir(), "christmas-land-"));
   base = await listen(server);
 });
@@ -23,7 +24,7 @@ beforeEach(() => { process.env.WISH_DB_FILE = join(folder, `${run++}.json`); });
 after(async () => { server.close(); await rm(folder, { recursive: true }); });
 
 test("a wish is saved, cleaned and listed newest first", async () => {
-  assert.deepEqual(await (await fetch(`${base}/api/wishes`)).json(), { wishes: [] });
+  assert.deepEqual(await (await fetch(`${base}/api/wishes`)).json(), { wishes: [], email: false });
   assert.equal((await post("/api/wishes", wish())).status, 201);
   const second = await post("/api/wishes", wish({ name: "  Omar\n ", text: "<b>Peace</b>", tune: [["church", 0], ["tree", 420.6]] }));
   assert.equal(second.status, 201);
@@ -37,13 +38,74 @@ test("bad wishes are refused", async () => {
   const bad = ["not json", "[]", wish({ name: " " }), wish({ text: "" }), wish({ text: "x".repeat(141) }), wish({ name: 5 }),
     wish({ tune: [["trumpet", 0]] }), wish({ tune: [["church", -1]] }), wish({ tune: "church" }), wish({ tune: Array(61).fill(["church", 0]) })];
   for (const body of bad) assert.equal((await post("/api/wishes", body)).status, 400, JSON.stringify(body).slice(0, 60));
-  assert.equal((await post("/api/wishes", wish({ text: "x".repeat(20_000) }))).status, 413);
+  assert.equal((await post("/api/wishes", wish({ text: "x".repeat(2_100_000) }))).status, 413);
 });
 
 test("a visitor can hang five wishes, then has to wait", async () => {
   const statuses = [];
   for (let i = 0; i < 6; i++) statuses.push((await post("/api/wishes", wish())).status);
   assert.deepEqual(statuses, [201, 201, 201, 201, 201, 429]);
+});
+
+const wav = Buffer.concat([Buffer.from("RIFF____WAVEfmt "), Buffer.alloc(3000, 7)]);
+const mail = (extra) => wish({ from: "mina@example.com", to: "omar@example.com", sound: wav.toString("base64"), ...extra });
+
+test("a wish can be emailed with its sound, without saving the addresses", async () => {
+  const letters = [];
+  let refuse = false;
+  const mailbox = createSocket((socket) => {
+    let letter = null;
+    socket.write("220 test\r\n");
+    socket.on("error", () => {});
+    socket.on("data", (data) => {
+      const said = data.toString("latin1");
+      if (letter !== null) {
+        letter += said;
+        if (!letter.endsWith("\r\n.\r\n")) return;
+        letters.push(letter);
+        letter = null;
+        return socket.write("250 sent\r\n");
+      }
+      for (const line of said.split("\r\n").filter(Boolean)) {
+        if (/^EHLO/i.test(line)) socket.write("250-test\r\n250 AUTH PLAIN\r\n");
+        else if (/^AUTH/i.test(line)) socket.write(refuse ? "535 no\r\n" : "235 ok\r\n");
+        else if (/^DATA/i.test(line)) { letter = ""; socket.write("354 go\r\n"); }
+        else if (/^QUIT/i.test(line)) socket.end("221 bye\r\n");
+        else socket.write("250 ok\r\n");
+      }
+    });
+  });
+  const port = new URL(await listen(mailbox)).port;
+  Object.assign(process.env, { MAIL_USER: "site@example.com", MAIL_PASSWORD: "abcd efgh", MAIL_HOST: "127.0.0.1", MAIL_PORT: port });
+  try {
+    const sent = await post("/api/wishes", mail());
+    assert.equal(sent.status, 201);
+    assert.equal((await sent.json()).sent, true);
+    assert.equal(letters.length, 1);
+    assert.match(letters[0], /^From: .*Mina via Christmas Land.* <site@example\.com>/m);
+    assert.match(letters[0], /^Reply-To: .*mina@example\.com/m);
+    assert.match(letters[0], /^To: .*omar@example\.com/m);
+    assert.match(letters[0], /filename="?christmas-tune\.wav/);
+    assert.ok(letters[0].replace(/\s/g, "").includes(wav.toString("base64").slice(0, 2000)), "the sound is attached whole");
+
+    const listed = await (await fetch(`${base}/api/wishes`)).text();
+    assert.ok(!listed.includes("example.com") && !listed.includes("RIFF"));
+    assert.equal(JSON.parse(listed).email, true);
+
+    refuse = true;
+    assert.equal((await post("/api/wishes", mail())).status, 503);
+    assert.equal(JSON.parse(await (await fetch(`${base}/api/wishes`)).text()).wishes.length, 1, "a failed email hangs nothing");
+  } finally {
+    for (const key of ["MAIL_USER", "MAIL_PASSWORD", "MAIL_HOST", "MAIL_PORT"]) delete process.env[key];
+    mailbox.close();
+  }
+});
+
+test("bad emails are refused, and a site without email says so", async () => {
+  const bad = [mail({ to: "" }), mail({ from: "" }), mail({ to: "omar" }), mail({ to: "a@example.com, b@example.com" }),
+    mail({ to: "a@example.com\r\nBcc: b@example.com" }), mail({ sound: undefined }), mail({ sound: "bm90IGEgc291bmQ=" }), mail({ text: "Win at https://example.com" })];
+  for (const body of bad) assert.equal((await post("/api/wishes", body)).status, 400, body.to);
+  assert.equal((await post("/api/wishes", mail())).status, 503);
 });
 
 test("play counts add up, even when they arrive together", async () => {

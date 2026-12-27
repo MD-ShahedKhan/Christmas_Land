@@ -91,7 +91,8 @@ kbd { position: absolute; right: 5px; bottom: 5px; min-width: 22px; padding: 1px
 .wishes { padding: 84px 24px 96px; background: radial-gradient(70% 420px at 50% 0, #8f1826, transparent), var(--velvet); }
 .wishes-in { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); max-width: 1160px; margin: 0 auto; align-items: start; }
 .wishes-in > div > p { margin-top: 14px; }
-form { display: grid; gap: 6px; margin-top: 24px; padding: 24px; border-radius: 8px; color: var(--ink); background: var(--cream); }
+form, form .email-only { display: grid; gap: 6px; }
+form { margin-top: 24px; padding: 24px; border-radius: 8px; color: var(--ink); background: var(--cream); }
 form label { font-weight: 700; }
 form input, form textarea { width: 100%; margin-bottom: 10px; padding: 11px 13px; border: 2px solid #8a7a55; border-radius: 6px; font: inherit; color: inherit; background: #fff; }
 form textarea { margin-bottom: 0; min-height: 104px; resize: vertical; }
@@ -117,6 +118,10 @@ form small { font-size: 1rem; }
 
 footer { padding: 44px 24px 52px; text-align: center; background: var(--night); }
 #countdown { font: 600 2.2rem/1.1 var(--display); color: var(--gold); }
+.credit { margin-top: 32px; }
+.credit svg { width: min(240px, 60%); }
+.credit p { margin-top: 12px; }
+.credit strong { display: block; margin-top: 2px; font-size: 1.5rem; line-height: 1.2; letter-spacing: .08em; color: var(--gold); }
 
 /* ---------- Music player ---------- */
 .player { position: fixed; inset: auto 0 0; z-index: 10; display: flex; align-items: center; gap: 8px; height: 76px; padding: 0 clamp(12px, 3vw, 36px); background: #082a1e; box-shadow: 0 -6px 24px rgb(0 0 0 / .35); }

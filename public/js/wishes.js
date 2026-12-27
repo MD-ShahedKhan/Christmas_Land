@@ -1,9 +1,11 @@
 /** Wishes: loads everyone's from the API and hangs new ones. */
+import { tuneToWav } from "./recording.js";
 import { playTune } from "./sounds.js";
 import { describe } from "./soundboard.js";
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("#wish-form"), list = $("#wishes"), state = $("#wishes-state");
+const DEFAULT_TUNE = [["bells", 0]]; // goes with an email when nothing was recorded
 let tune = [];
 
 /** Builds elements with textContent, so a wish can never add HTML to the page. */
@@ -38,7 +40,9 @@ async function api(options) {
 
 async function load() {
   try {
-    const { wishes } = await api();
+    const { wishes, email } = await api();
+    // The email boxes show only when the site has a mailbox to send from.
+    for (const part of document.querySelectorAll(".email-only")) part.hidden = !email;
     list.replaceChildren(...wishes.map(tag));
     state.textContent = wishes.length ? "" : "No wishes yet. Hang the first one.";
   } catch (error) {
@@ -46,9 +50,20 @@ async function load() {
   }
 }
 
+/** Keeps the form's wording in step with the email boxes and the recorded tune. */
+function showForm() {
+  const { from, to } = form.elements;
+  const emailing = Boolean(from.value.trim() || to.value.trim());
+  from.required = to.required = emailing;
+  form.querySelector("button").textContent = emailing ? "Send my wish" : "Hang my wish";
+  $("#attached").textContent = tune.length ? `Your tune goes with it: ${describe(tune)}.`
+    : emailing ? "Hand bells go with it. Record a tune on the soundboard to send your own."
+    : "Want music with it? Record a tune on the soundboard first.";
+}
+form.addEventListener("input", showForm);
 document.addEventListener("tune", ({ detail }) => {
   tune = detail;
-  $("#attached").textContent = tune.length ? `Your tune goes with it: ${describe(tune)}.` : "Want music with it? Record a tune on the soundboard first.";
+  showForm();
 });
 
 form.elements.text.addEventListener("input", () => { $("#left").textContent = `${140 - form.elements.text.value.length} characters left`; });
@@ -56,15 +71,21 @@ form.elements.text.addEventListener("input", () => { $("#left").textContent = `$
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button"), result = $("#wish-result");
+  const { name, text, from, to } = form.elements;
+  const address = to.value.trim();
+  const body = { name: name.value, text: text.value, tune };
   button.disabled = true;
-  result.textContent = "Hanging your wish.";
+  result.textContent = address ? "Sending your wish." : "Hanging your wish.";
   try {
-    const { wish } = await api({ method: "POST", body: JSON.stringify({ name: form.elements.name.value, text: form.elements.text.value, tune }) });
+    if (address) Object.assign(body, { from: from.value, to: address, sound: await tuneToWav(tune.length ? tune : DEFAULT_TUNE) });
+    const { wish } = await api({ method: "POST", body: JSON.stringify(body) });
     list.prepend(tag(wish));
     state.textContent = "";
-    form.elements.text.value = "";
+    text.value = "";
+    to.value = "";
+    showForm();
     $("#left").textContent = "140 characters left";
-    result.textContent = "Your wish is up.";
+    result.textContent = address ? `Sent to ${address} with its sound.` : "Your wish is up.";
   } catch (error) {
     result.textContent = error.message;
   } finally {
@@ -72,5 +93,6 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+showForm();
 load();
 document.addEventListener("visibilitychange", () => document.hidden || load());

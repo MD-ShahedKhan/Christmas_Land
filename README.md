@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Christmas Land
 
 A snowy village where everything makes a sound. Tap the houses, the reindeer or the sky, play a sixteen-sound
@@ -6,7 +5,11 @@ soundboard, record a tune, and hang it with a wish for every visitor to hear.
 
 ## Run it
 
-You need Node.js 20 or newer. There is nothing to install.
+You need Node.js 20 or newer.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
@@ -23,7 +26,8 @@ npm test
 - **Village:** snow, garland lights that follow the music, a flying sleigh, and fireworks wherever you tap the sky.
 - **Soundboard:** sixteen sounds, played by tapping or with the keys `1234`, `QWER`, `ASDF` and `ZXCV`.
 - **Music:** four traditional carols in the public domain, with play, pause, skip and volume.
-- **Wishes:** a name, a message and an optional recorded tune, saved by the API.
+- **Wishes:** a name, a message and an optional recorded tune, saved by the API. Add email addresses and the wish is
+  also sent to someone's inbox with its tune attached as a sound file.
 
 Every sound is made in the browser with the Web Audio API, so there are no audio files and no licences to clear.
 Audio starts only after a visitor taps or presses a key.
@@ -36,10 +40,26 @@ Audio starts only after a visitor taps or presses a key.
 | `public/js/audio.js` | The sound engine |
 | `public/js/sounds.js` | The sixteen sounds |
 | `public/js/music.js` | The carols and the music player |
+| `public/js/recording.js` | Turns a tune into a WAV file for emails |
 | `public/js/scene.js` | Snow, lights, fireworks and the sleigh |
 | `api/` | The backend, as Vercel functions |
-| `lib/` | Storage, checks and rate limits used by the API |
+| `lib/` | Storage, email, checks and rate limits used by the API |
 | `server.js` | Runs the site and the API on your computer |
+
+## Turn on email
+
+This is optional. Until it's set up, the email boxes stay hidden and wishes are only hung on the wall.
+
+Emails are sent from a mailbox you own. With Gmail:
+
+1. Turn on 2-Step Verification for the account.
+2. Create an app password at https://myaccount.google.com/apppasswords.
+3. Copy `.env.example` to `.env` and fill in `MAIL_USER` (the Gmail address) and `MAIL_PASSWORD` (the app password).
+4. Restart the site.
+
+Emails arrive from that mailbox under the visitor's name, and replies go to the visitor's own address. Email addresses
+are used to send the message and are never saved or shown. The site sends at most 200 emails a day, and refuses to email
+wishes that contain links.
 
 ## API
 
@@ -47,6 +67,7 @@ Audio starts only after a visitor taps or presses a key.
 | --- | --- |
 | `GET /api/wishes` | The newest 60 wishes |
 | `POST /api/wishes` with `{ name, text, tune? }` | Saves a wish. Five per visitor every ten minutes |
+| The same, plus `{ from, to, sound }` | Emails the wish as well. `sound` is a base64 WAV file |
 | `GET /api/plays` | How often each sound has been played |
 | `POST /api/plays` with `{ counts }` | Adds to those counts |
 
@@ -55,11 +76,8 @@ Audio starts only after a visitor taps or presses a key.
 1. Push this repository to GitHub and import it in Vercel. No build settings are needed.
 2. In the project's **Storage** tab, connect an **Upstash Redis** database. Vercel adds `KV_REST_API_URL` and
    `KV_REST_API_TOKEN` for you.
-3. Redeploy.
+3. For email, add `MAIL_USER` and `MAIL_PASSWORD` in the project's **Environment Variables**.
+4. Redeploy.
 
 Without step 2 the site and its sounds still work, but the wishes section says that no database is connected.
 Wishes are public and are not moderated, so check them before showing the site to an audience.
-=======
-# Christmas_Land
-Website for Hackathon Project
->>>>>>> 6fc14c2f982b6b5cd2c8dacb0cbac4e1c37399de

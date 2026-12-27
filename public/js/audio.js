@@ -7,10 +7,10 @@ export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
 const volumes = { music: 0.6, fx: 0.8 };
-const buses = {};
 const live = new Set(); // sources that are playing or waiting to play
 const timers = new Set(); // things on the page that happen in time with a sound
 let ctx, hiss;
+let buses = {};
 let bus = "fx";
 
 /** Lets the lights follow the sound. Null until audio starts. */
@@ -18,8 +18,8 @@ export let analyser = null;
 
 export const now = () => ctx?.currentTime ?? 0;
 
-function noiseBuffer(seconds, fade = () => 1) {
-  const buffer = ctx.createBuffer(2, seconds * ctx.sampleRate, ctx.sampleRate);
+function noiseBuffer(context, seconds, fade = () => 1) {
+  const buffer = context.createBuffer(2, seconds * context.sampleRate, context.sampleRate);
   for (let c = 0; c < 2; c++) {
     const data = buffer.getChannelData(c);
     for (let i = 0; i < data.length; i++) data[i] = rnd(-1, 1) * fade(i / data.length);
@@ -27,25 +27,53 @@ function noiseBuffer(seconds, fade = () => 1) {
   return buffer;
 }
 
+/** Builds the volumes, the echo and the limiter. Returns the last node, ready to connect to an output. */
+function wire(context) {
+  const limiter = new DynamicsCompressorNode(context, { threshold: -14, ratio: 12, attack: 0.002 });
+  const echo = new ConvolverNode(context, { buffer: noiseBuffer(context, 2.2, (x) => (1 - x) ** 3) });
+  const made = {};
+  for (const [name, gain] of Object.entries(volumes)) {
+    made[name] = new GainNode(context, { gain });
+    made[name].connect(limiter);
+    made[name].connect(echo);
+  }
+  echo.connect(new GainNode(context, { gain: 0.3 })).connect(limiter);
+  return { made, limiter };
+}
+
 /** Wakes the audio and returns the time to start at. */
 export function ready() {
   if (!ctx) {
     ctx = new AudioContext();
-    hiss = noiseBuffer(2);
-    const limiter = new DynamicsCompressorNode(ctx, { threshold: -14, ratio: 12, attack: 0.002 });
-    const echo = new ConvolverNode(ctx, { buffer: noiseBuffer(2.2, (x) => (1 - x) ** 3) });
-    const wet = new GainNode(ctx, { gain: 0.3 });
+    hiss = noiseBuffer(ctx, 2);
+    const { made, limiter } = wire(ctx);
+    buses = made;
     analyser = new AnalyserNode(ctx, { fftSize: 1024, smoothingTimeConstant: 0.75 });
-    for (const name of Object.keys(volumes)) {
-      buses[name] = new GainNode(ctx, { gain: volumes[name] });
-      buses[name].connect(limiter);
-      buses[name].connect(echo);
-    }
-    echo.connect(wet).connect(limiter);
     limiter.connect(analyser).connect(ctx.destination);
   }
   ctx.resume();
   return ctx.currentTime + 0.03;
+}
+
+/**
+ * Plays sounds into memory instead of the speakers and returns the samples, one channel at 44,100 a second.
+ * `schedule` runs straight away with the engine pointed at the recording, so it must not wait for anything.
+ */
+export async function capture(seconds, schedule) {
+  const offline = new OfflineAudioContext(1, Math.ceil(seconds * 44_100), 44_100);
+  const speakers = [ctx, hiss, buses];
+  try {
+    ctx = offline;
+    hiss = noiseBuffer(offline, 2);
+    const { made, limiter } = wire(offline);
+    buses = made;
+    buses.fx.gain.value = 0.8; // whatever the visitor's own volume is set to
+    limiter.connect(new BiquadFilterNode(offline, { type: "lowpass", frequency: 9500 })).connect(offline.destination);
+    schedule();
+  } finally {
+    [ctx, hiss, buses] = speakers;
+  }
+  return (await offline.startRendering()).getChannelData(0);
 }
 
 export function setVolume(name, value) {
@@ -105,6 +133,7 @@ function play(source, t, fade, volume, { attack = 0.004, hold = 0, filters = [],
   node.connect(gain).connect(buses[bus]);
   source.start(t, offset);
   source.stop(end + 0.02);
+  if (ctx instanceof OfflineAudioContext) return;
   const item = { source, gain, bus };
   live.add(item);
   source.onended = () => {
