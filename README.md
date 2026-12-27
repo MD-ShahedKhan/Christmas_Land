@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Christmas Land
 
 A snowy village where everything makes a sound. Tap the houses, the reindeer or the sky, play a sixteen-sound
@@ -58,3 +59,7 @@ Audio starts only after a visitor taps or presses a key.
 
 Without step 2 the site and its sounds still work, but the wishes section says that no database is connected.
 Wishes are public and are not moderated, so check them before showing the site to an audience.
+=======
+# Christmas_Land
+Website for Hackathon Project
+>>>>>>> 6fc14c2f982b6b5cd2c8dacb0cbac4e1c37399de
