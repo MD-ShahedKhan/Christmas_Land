@@ -15,7 +15,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5500. Wishes and play counts are saved in `.data/db.json`.
+Open http://localhost:5500. Wishes and play counts are saved in `.data/db.json`. To save them in MongoDB instead,
+copy `.env.example` to `.env` and fill in `MONGODB_URI`.
 
 ```bash
 npm test
@@ -23,7 +24,8 @@ npm test
 
 ## What's inside
 
-- **Village:** snow, garland lights that follow the music, a flying sleigh, and fireworks wherever you tap the sky.
+- **Village:** a snowy evening with a city across the valley. Three children chase each other, throw snowballs and run
+  off towards the city. Lights follow the music, a sleigh flies over, and tapping the sky sets off fireworks.
 - **Soundboard:** sixteen sounds, played by tapping or with the keys `1234`, `QWER`, `ASDF` and `ZXCV`.
 - **Music:** four traditional carols in the public domain, with play, pause, skip and volume.
 - **Wishes:** a name, a message and an optional recorded tune, saved by the API. Add email addresses and the wish is
@@ -41,7 +43,10 @@ Audio starts only after a visitor taps or presses a key.
 | `public/js/sounds.js` | The sixteen sounds |
 | `public/js/music.js` | The carols and the music player |
 | `public/js/recording.js` | Turns a tune into a WAV file for emails |
-| `public/js/scene.js` | Snow, lights, fireworks and the sleigh |
+| `public/js/scene.js` | Snow, lights, smoke, fireworks and the sleigh |
+| `public/js/children.js` | The children playing in the snow |
+| `public/img/` | The village pictures, made by the code in `art/` |
+| `art/` | Draws those pictures from scratch. Only needed to change them: run `art/build.sh` on a Mac |
 | `api/` | The backend, as Vercel functions |
 | `lib/` | Storage, email, checks and rate limits used by the API |
 | `server.js` | Runs the site and the API on your computer |
@@ -74,8 +79,10 @@ wishes that contain links.
 ## Put it on Vercel
 
 1. Push this repository to GitHub and import it in Vercel. No build settings are needed.
-2. In the project's **Storage** tab, connect an **Upstash Redis** database. Vercel adds `KV_REST_API_URL` and
-   `KV_REST_API_TOKEN` for you.
+2. In the project's **Storage** tab, add a **MongoDB Atlas** database (the free size is enough) and connect it to the
+   project. Vercel adds `MONGODB_URI` for you. If you already have an Atlas cluster, add its connection string as
+   `MONGODB_URI` under **Environment Variables** instead, and allow access from anywhere (`0.0.0.0/0`) under Atlas's
+   **Network Access**, because Vercel's addresses change.
 3. For email, add `MAIL_USER` and `MAIL_PASSWORD` in the project's **Environment Variables**.
 4. Redeploy.
 

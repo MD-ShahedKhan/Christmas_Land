@@ -36,39 +36,23 @@
 
 <main>
   <section class="hero" aria-label="The village">
-    <div class="aurora"></div>
-    <svg id="stars" aria-hidden="true"></svg>
-    <div class="moon"></div>
-    <svg class="flight" viewBox="0 0 330 84" fill="#a8703f" aria-hidden="true"><defs><g id="deer"><path d="M10 34c6-5 24-6 32-2l8-12 9 1 3 5-8 3-5 12c-2 5-8 6-14 6l10 9-3 3-14-10-10 2-12 8-3-3 9-9z"/><path fill="none" stroke="#d8b483" stroke-width="2" stroke-linecap="round" d="M53 20C50 12 46 12 44 5M50 14l-8-1M56 20c0-7 4-8 3-15M57 13l6-3"/></g></defs><use href="#deer" x="250" y="4"/><use href="#deer" x="182" y="12"/><use href="#deer" x="114" y="20"/><path fill="none" stroke="#f2c14e" stroke-width="1.6" d="M58 50 300 34"/><path fill="#e8394a" d="M2 34c7 0 10 6 11 14h38c8 0 12-5 13-12h6c1 20-7 30-22 30H22C8 66 2 52 2 34z"/><path fill="#fff4dc" d="M22 48V28c0-6 6-10 11-10l6-10 7 8-3 4c6 3 8 12 8 28z"/><path fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" d="M6 74h58c6 0 9-4 8-8M22 66v8M50 66v8"/></svg>
+    <div class="stage">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/village-tall.webp" width="864" height="1872">
+        <img src="img/village.webp" width="2048" height="1152" fetchpriority="high" alt="A snowy village at night: a tall lit fir tree, Santa, a reindeer and a snowman, with city lights far across the valley.">
+      </picture>
+      <canvas id="live" aria-hidden="true"></canvas>
+      <button class="prop" data-sound="church" aria-label="Ring the church bell"></button>
+      <button class="prop" data-sound="train" aria-label="Blow the train whistle"></button>
+      <button class="prop" data-sound="fire" aria-label="Listen to the fireside"></button>
+      <button class="prop" data-sound="tree" aria-label="Chime the glass tree"></button>
+      <button class="prop" data-sound="hooves" aria-label="Call the reindeer"></button>
+      <button class="prop" data-sound="crunch" aria-label="Walk past the snowman"></button>
+      <button class="prop" data-sound="santa" aria-label="Wake Santa"></button>
+      <button class="prop" data-sound="present" aria-label="Open a present"></button>
+    </div>
+    <img class="flight" src="img/sleigh.webp" width="640" height="180" alt="">
     <svg id="garland" aria-hidden="true"></svg>
-
-    <div class="layer" style="--depth:-10px">
-      <svg class="land" style="height:47%" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#1c5c46" d="M0 190 150 70l90 70 170-120 150 130 120-70 190 120 150-140 170 130 130-90 120 80v220H0z"/>
-        <path fill="#d5e6da" opacity=".75" d="m150 70 48 38-26-4-20 14-22-12-22 10zM410 20l62 54-34-8-26 18-28-16-34 14zM1020 60l56 43-30-6-24 16-24-14-26 11zM680 80l40 25-24-2-18 9-20-8-20 1z"/>
-      </svg>
-      <svg class="land" style="height:46%" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><path id="pines" fill="#0f4333"/><path fill="#0f4333" d="M0 110h1440v130H0z"/></svg>
-    </div>
-    <div class="layer" style="--depth:-24px">
-      <svg class="land" style="height:42%" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-        <linearGradient id="far-snow" x2="0" y2="1"><stop stop-color="#cfe2d6"/><stop offset=".6" stop-color="#86b09d"/></linearGradient>
-        <path fill="url(#far-snow)" d="M0 26C180-6 330 34 520 46S860 70 1040 44s280-34 400-14v210H0z"/>
-      </svg>
-      <button class="prop" data-sound="church" aria-label="Ring the church bell" style="--x:9%;--y:32%;--w:.9;--mx:20%;--my:34%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-church"/></svg></button>
-      <button class="prop wide-only" data-sound="train" aria-label="Blow the train whistle" style="--x:48%;--y:31%;--w:.72"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-train"/></svg></button>
-      <button class="prop" data-sound="fire" aria-label="Listen to the fireside" style="--x:91%;--y:33%;--w:1.02;--mx:81%;--my:33.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-fire"/></svg></button>
-    </div>
-    <div class="layer" style="--depth:-46px">
-      <svg class="land" style="height:28%" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-        <linearGradient id="near-snow" x2="0" y2="1"><stop stop-color="#f7fbf6"/><stop offset=".45" stop-color="#dcebe1"/><stop offset="1" stop-color="#6f9c89"/></linearGradient>
-        <path fill="url(#near-snow)" d="M0 42C170 4 400 6 620 30s420 32 590 8 170-22 230-14v176H0z"/>
-      </svg>
-      <button class="prop" data-sound="tree" aria-label="Chime the glass tree" style="--x:69%;--y:17%;--w:2.35;--mx:50%;--my:19%;--mw:2.05"><svg viewBox="0 0 200 262" aria-hidden="true"><radialGradient id="starlight"><stop stop-color="#ffe9ae" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></radialGradient><path fill="#6b4334" d="M88 236h24v26H88z"/><path fill="#1b6149" d="M100 168L186 236Q172 249 157 236Q143 249 129 236Q114 249 100 236Q86 249 71 236Q57 249 43 236Q28 249 14 236z"/><path fill="#f4f9f3" d="M100 165L140 199q-10 -7 -18 4t-22 0t-20 -1t-20 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M35 214Q100 238 165 214"/><circle class="lamp" cx="44" cy="221" r="4.6" fill="#ffd673"/><circle class="lamp" cx="63" cy="225" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="81" cy="228" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="229" r="4.6" fill="#ffd673"/><circle class="lamp" cx="119" cy="228" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="137" cy="225" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="156" cy="221" r="4.6" fill="#ffd673"/><path fill="#1f6b52" d="M100 128L172 196Q160 209 148 196Q136 209 124 196Q112 209 100 196Q88 209 76 196Q64 209 52 196Q40 209 28 196z"/><path fill="#f4f9f3" d="M100 125L133 159q-8 -7 -15 4t-18 0t-17 -1t-17 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M45 174Q100 198 155 174"/><circle class="lamp" cx="54" cy="181" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="73" cy="186" r="4.6" fill="#ffd673"/><circle class="lamp" cx="91" cy="189" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="109" cy="189" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="127" cy="186" r="4.6" fill="#ffd673"/><circle class="lamp" cx="146" cy="181" r="4.6" fill="#fff4dc"/><path fill="#1b6149" d="M100 90L158 154Q148 167 139 154Q129 167 119 154Q110 167 100 154Q90 167 81 154Q71 167 61 154Q52 167 42 154z"/><path fill="#f4f9f3" d="M100 87L127 119q-7 -7 -12 4t-15 0t-13 -1t-13 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M56 133Q100 157 144 133"/><circle class="lamp" cx="65" cy="141" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="82" cy="146" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="148" r="4.6" fill="#ffd673"/><circle class="lamp" cx="118" cy="146" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="135" cy="141" r="4.6" fill="#ff5d6c"/><path fill="#1f6b52" d="M100 56L143 112Q136 125 129 112Q122 125 114 112Q107 125 100 112Q93 125 86 112Q78 125 71 112Q64 125 57 112z"/><path fill="#f4f9f3" d="M100 53L120 82q-5 -7 -9 4t-11 0t-10 -1t-10 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M67 93Q100 117 133 93"/><circle class="lamp" cx="75" cy="102" r="4.6" fill="#ffd673"/><circle class="lamp" cx="92" cy="108" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="108" cy="108" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="125" cy="102" r="4.6" fill="#ffd673"/><path fill="#1b6149" d="M100 26L128 72Q123 85 119 72Q114 85 109 72Q105 85 100 72Q95 85 91 72Q86 85 81 72Q77 85 72 72z"/><path fill="#f4f9f3" d="M100 23L113 47q-3 -7 -6 4t-7 0t-6 -1t-6 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M79 56Q100 80 121 56"/><circle class="lamp" cx="86" cy="66" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="71" r="4.6" fill="#ffd673"/><circle class="lamp" cx="114" cy="66" r="4.6" fill="#fff4dc"/><circle cx="100" cy="20" r="46" fill="url(#starlight)"/><path fill="#ffd04f" d="M100.0 3.0L104.1 14.3L116.2 14.7L106.7 22.2L110.0 33.8L100.0 27.0L90.0 33.8L93.3 22.2L83.8 14.7L95.9 14.3z"/></svg></button>
-      <button class="prop" data-sound="crunch" aria-label="Walk past the snowman" style="--x:21%;--y:19%;--w:1.05;--mx:20%;--my:20%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-crunch"/></svg></button>
-      <button class="prop" data-sound="hooves" aria-label="Call the reindeer" style="--x:39%;--y:16.5%;--w:1.05;--mx:82%;--my:20%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-hooves"/></svg></button>
-      <button class="prop" data-sound="santa" aria-label="Wake Santa" style="--x:53%;--y:14.5%;--w:1.12;--mx:31%;--my:12.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-santa"/></svg></button>
-      <button class="prop" data-sound="present" aria-label="Open a present" style="--x:82.5%;--y:14.5%;--w:.8;--mx:69%;--my:12.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-present"/></svg></button>
-    </div>
 
     <div class="intro">
       <h1>Christmas Land</h1>

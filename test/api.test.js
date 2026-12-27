@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
-import { createServer } from "node:http";
-import { createServer as createSocket } from "node:net";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
@@ -16,7 +15,7 @@ const post = (path, body) => fetch(base + path, { method: "POST", body: typeof b
 const wish = (extra) => ({ name: "Mina", text: "Snow for everyone", ...extra });
 
 before(async () => {
-  for (const key of ["VERCEL", "KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "MAIL_USER", "MAIL_PASSWORD", "MAIL_HOST", "MAIL_PORT"]) delete process.env[key];
+  for (const key of ["VERCEL", "MONGODB_URI", "MAIL_USER", "MAIL_PASSWORD", "MAIL_HOST", "MAIL_PORT"]) delete process.env[key];
   folder = await mkdtemp(join(tmpdir(), "christmas-land-"));
   base = await listen(server);
 });
@@ -53,7 +52,7 @@ const mail = (extra) => wish({ from: "mina@example.com", to: "omar@example.com",
 test("a wish can be emailed with its sound, without saving the addresses", async () => {
   const letters = [];
   let refuse = false;
-  const mailbox = createSocket((socket) => {
+  const mailbox = createServer((socket) => {
     let letter = null;
     socket.write("220 test\r\n");
     socket.on("error", () => {});
@@ -129,38 +128,6 @@ test("on Vercel without a database the API says so instead of losing wishes", as
     assert.equal((await post("/api/wishes", wish())).status, 503);
   } finally {
     delete process.env.VERCEL;
-  }
-});
-
-test("the Redis store works against a stand-in for Upstash", async () => {
-  const lists = {}, hashes = {}, keys = {};
-  const commands = {
-    LPUSH: (k, v) => (lists[k] ??= []).unshift(v),
-    LTRIM: (k, a, b) => { lists[k] = lists[k].slice(a, b + 1); return "OK"; },
-    LRANGE: (k, a, b) => (lists[k] ?? []).slice(a, b + 1),
-    HINCRBY: (k, f, n) => ((hashes[k] ??= {})[f] = (hashes[k][f] || 0) + n),
-    HGETALL: (k) => Object.entries(hashes[k] ?? {}).flat().map(String),
-    SET: (k, v) => (k in keys ? null : ((keys[k] = v), "OK")),
-    INCR: (k) => ++keys[k],
-  };
-  const fake = createServer(async (req, res) => {
-    assert.equal(req.url, "/multi-exec");
-    assert.equal(req.headers.authorization, "Bearer test-token");
-    let body = "";
-    for await (const chunk of req) body += chunk;
-    res.end(JSON.stringify(JSON.parse(body).map(([name, ...args]) => ({ result: commands[name](...args) }))));
-  });
-  process.env.KV_REST_API_URL = await listen(fake);
-  process.env.KV_REST_API_TOKEN = "test-token";
-  try {
-    assert.equal((await post("/api/wishes", wish())).status, 201);
-    assert.equal((await (await fetch(`${base}/api/wishes`)).json()).wishes[0].name, "Mina");
-    await post("/api/plays", { counts: { drum: 3 } });
-    assert.deepEqual((await (await fetch(`${base}/api/plays`)).json()).plays, { drum: 3 });
-  } finally {
-    delete process.env.KV_REST_API_URL;
-    delete process.env.KV_REST_API_TOKEN;
-    fake.close();
   }
 });
 
