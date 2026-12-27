@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Land</title>
+<meta name="description" content="A snowy village where everything makes a sound. Play sixteen Christmas sounds, record a tune and hang a wish.">
+<meta name="theme-color" content="#04170f">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="art-church" viewBox="0 0 100 100"><path fill="#8d5a55" d="M36 58h48v38H36z"/><path fill="#fff" d="M32 60 60 40l28 20z"/><path fill="#a86d64" d="M15 42h24v54H15z"/><path fill="#eef5ef" d="M11 43 27 6l16 37z"/><path fill="#2b2018" d="M20 64V54a7 7 0 0 1 14 0v10z"/><path fill="#ffc65c" d="M22 62c2-2 1-9 5-9s3 7 5 9z"/><path fill="#ffc65c" d="M47 82V72a5 5 0 0 1 10 0v10zM65 82V72a5 5 0 0 1 10 0v10z"/><path fill="#5a2f35" d="M21 96V82a6 6 0 0 1 12 0v14z"/></symbol>
+  <symbol id="art-bells" viewBox="0 0 100 100"><path fill="none" stroke="#8a5a12" stroke-width="5" d="M34 22 50 8l16 14"/><g transform="rotate(14 32 50)"><path fill="#e0a52e" d="M32 20c14 0 17 14 18 30l6 14H8l6-14c1-16 4-30 18-30z"/><path fill="#ffd673" d="M28 26c-6 4-7 16-7 28h6c0-12 0-22 5-28z"/><circle cx="32" cy="69" r="6" fill="#8a5a12"/></g><g transform="rotate(-14 68 54)"><path fill="#cf921f" d="M68 26c14 0 17 14 18 30l6 14H44l6-14c1-16 4-30 18-30z"/><path fill="#f2c14e" d="M64 32c-6 4-7 16-7 28h6c0-12 0-22 5-28z"/><circle cx="68" cy="75" r="6" fill="#8a5a12"/></g><path fill="#c93545" d="M50 22C38 10 22 10 24 22s16 10 26 0zM50 22c12-12 28-12 26 0s-16 10-26 0z"/><circle cx="50" cy="21" r="6" fill="#8f1826"/></symbol>
+  <symbol id="art-sleigh" viewBox="0 0 100 100"><path fill="#8a553b" d="M26 26h24v30H26z"/><path fill="#ffc65c" d="M36 26h4v30h-4z"/><path fill="#2a8465" d="M50 36h20v20H50z"/><path fill="#fff" d="M58 36h4v20h-4z"/><path fill="#c93545" d="M8 28c6 0 9 4 10 12l2 12h44c12 0 18-6 18-18h8c2 26-8 44-28 44H30C14 78 8 60 8 28z"/><path fill="none" stroke="#ffc65c" stroke-width="4" stroke-linecap="round" d="M20 60h46c10 0 16-5 18-12"/><path fill="none" stroke="#7a5a2c" stroke-width="5" stroke-linecap="round" d="M12 93h70c10 0 13-10 6-14M32 78v14M64 78v14"/></symbol>
+  <symbol id="art-box" viewBox="0 0 100 100"><path fill="#8f1826" d="M14 50h72v40H14z"/><path fill="#c93545" d="M10 44h80v10H10z"/><path fill="#ffc65c" d="M14 70h72v5H14zM46 54h8v36h-8z"/><path stroke="#8a5a12" stroke-width="5" stroke-linecap="round" fill="none" d="M88 68h8V56"/><circle cx="96" cy="53" r="4.5" fill="#ffc65c"/><path fill="#1f6b52" d="M50 6 66 28H34z"/><path fill="#2a8465" d="M50 16 70 42H30z"/><circle cx="50" cy="6" r="4" fill="#ffc65c"/><g fill="#12281f"><circle cx="16" cy="28" r="4.5"/><path d="M18 28V10l10-3v5l-7 2v14z"/><circle cx="76" cy="22" r="4.5"/><path d="M78 22V4l10-3v5l-7 2v14z"/></g></symbol>
+  <symbol id="art-santa" viewBox="0 0 100 100"><path fill="#c93545" d="M14 96c0-26 12-42 36-42s36 16 36 42z"/><path fill="#12281f" d="M16 80h68l1 8H15z"/><path fill="#ffc65c" d="M42 78h16v12H42z"/><path fill="#c93545" d="M46 81h8v6h-8z"/><circle cx="50" cy="40" r="17" fill="#f2c4a0"/><path fill="#fff" d="M30 38c0 24 10 34 20 34s20-10 20-34c-4 8-10 9-20 9s-16-1-20-9z"/><path fill="#c93545" d="M32 30C36 8 58 2 80 18c-8-1-12 3-12 12z"/><path fill="#fff" d="M29 27h42v8H29z"/><circle cx="81" cy="20" r="6" fill="#fff"/><g fill="#12281f"><circle cx="44" cy="39" r="2"/><circle cx="56" cy="39" r="2"/></g><circle cx="50" cy="44" r="3" fill="#e58b77"/><path fill="#7c2533" d="M45 52h10a5 5 0 0 1-10 0z"/></symbol>
+  <symbol id="art-hooves" viewBox="0 0 100 100"><path fill="none" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M40 30C36 18 24 20 20 4M31 19 16 20M60 30c4-12 16-10 20-26M69 19l15 1"/><path fill="#7d4e35" d="M30 76h9v20h-9zM61 76h9v20h-9z"/><ellipse cx="50" cy="72" rx="24" ry="17" fill="#99633f"/><path fill="#7d4e35" d="M34 36 18 31c1 9 8 12 16 11zM66 36l16-5c-1 9-8 12-16 11z"/><path fill="#a8704a" d="M34 40a16 16 0 0 1 32 0c0 14-6 26-16 26S34 54 34 40z"/><g fill="#12281f"><circle cx="43" cy="41" r="2.6"/><circle cx="57" cy="41" r="2.6"/></g><circle cx="50" cy="56" r="6.5" fill="#d9303f"/><path fill="#1f6b52" d="M33 66q17 11 34 0v7q-17 11-34 0z"/><circle cx="50" cy="77" r="4" fill="#ffc65c"/></symbol>
+  <symbol id="art-choir" viewBox="0 0 100 100"><path fill="#1f6b52" d="M6 96V70a14 14 0 0 1 28 0v26z"/><path fill="#c98a1c" d="M66 96V70a14 14 0 0 1 28 0v26z"/><path fill="#b92a3a" d="M33 96V62a17 17 0 0 1 34 0v34z"/><g fill="#f2c4a0"><circle cx="20" cy="48" r="11"/><circle cx="80" cy="48" r="11"/><circle cx="50" cy="36" r="12"/></g><path fill="#e2505c" d="M8 45a12 12 0 0 1 24 0z"/><path fill="#ffc65c" d="M68 45a12 12 0 0 1 24 0z"/><path fill="#2a8465" d="M37 33a13 13 0 0 1 26 0z"/><g fill="#fff"><circle cx="20" cy="32" r="3.5"/><circle cx="80" cy="32" r="3.5"/><circle cx="50" cy="19" r="4"/></g><g fill="#5a2f35"><ellipse cx="20" cy="54" rx="2.6" ry="3.4"/><ellipse cx="80" cy="54" rx="2.6" ry="3.4"/><ellipse cx="50" cy="42" rx="3" ry="4"/></g><path fill="#fff" d="m34 66 16 4 16-4v15l-16 4-16-4z"/><path stroke="#b9cfc3" stroke-width="2" d="M50 70v15"/></symbol>
+  <symbol id="art-drum" viewBox="0 0 100 100"><path fill="#12281f" d="M34 2h32v24H34zM36 80h11v16H36zM53 80h11v16H53z"/><path fill="#ffc65c" d="M34 21h32v5H34z"/><path fill="#f2c4a0" d="M36 26h28v18H36z"/><path fill="#fff" d="M36 38h28v8l-14 9-14-9z"/><g fill="#12281f"><circle cx="44" cy="32" r="2"/><circle cx="56" cy="32" r="2"/></g><path fill="#b92a3a" d="M30 48h9l11 8 11-8h9v26H30z"/><path fill="#ffc65c" d="M26 45h12v6H26zM62 45h12v6H62z"/><path fill="#fff" d="M28 62h44v5H28z"/><path fill="#2a8465" d="M28 67h44v15H28z"/><path stroke="#ffc65c" stroke-width="2.5" fill="none" d="m28 67 9 15 9-15 9 15 9-15 8 14"/><path stroke="#8a553b" stroke-width="3.5" stroke-linecap="round" d="M24 50 40 61M76 50 60 61"/></symbol>
+  <symbol id="art-snowfall" viewBox="0 0 100 100"><g fill="none" stroke="#1f6b52" stroke-width="9" stroke-linecap="round" opacity=".9"><g transform="rotate(0 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(60 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(120 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(180 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(240 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(300 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g></g><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><g transform="rotate(0 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(60 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(120 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(180 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(240 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g><g transform="rotate(300 50 50)"><path d="M50 50V8M50 22l-9-8M50 22l9-8M50 34l-7-6M50 34l7-6"/></g></g></symbol>
+  <symbol id="art-crunch" viewBox="0 0 100 100"><path stroke="#6b4334" stroke-width="4" stroke-linecap="round" fill="none" d="M30 56 10 42M14 45l-1-8M70 56l20-14M86 45l1-8"/><g fill="#fff" stroke="#a9c3b5" stroke-width="2"><circle cx="50" cy="75" r="22"/><circle cx="50" cy="51" r="17"/><circle cx="50" cy="29" r="13"/></g><path fill="#12281f" d="M36 18h28v5H36zM41 2h18v17H41z"/><path fill="#c93545" d="M41 13h18v5H41zM37 38h26v7H37zM56 43h8l2 17h-8z"/><g fill="#12281f"><circle cx="45" cy="27" r="2"/><circle cx="55" cy="27" r="2"/><circle cx="50" cy="54" r="2.2"/><circle cx="50" cy="70" r="2.4"/><circle cx="50" cy="81" r="2.4"/></g><path fill="#ee8434" d="m49 30 17 3-17 3z"/></symbol>
+  <symbol id="art-fire" viewBox="0 0 100 100"><path fill="#7a4a35" d="M68 24h12v26H68z"/><path fill="#fff" d="M66 20h16v6H66z"/><path fill="none" stroke="#e3ece6" stroke-width="4" stroke-linecap="round" d="M74 14c-5-5 5-7 0-13" opacity=".7"/><path fill="#8a553b" d="M16 54h68v42H16z"/><path stroke="#6b3f2b" stroke-width="2" d="M16 66h68M16 78h68M16 89h68"/><path fill="#fff" d="M8 58 50 26l42 32-6 4-36-25-36 25z"/><path fill="#8a553b" d="M20 57 50 37l30 20z"/><path fill="#ffc65c" d="M24 64h20v17H24z"/><path stroke="#5a3323" stroke-width="2.5" d="M34 64v17M24 72h20"/><path fill="#b92a3a" d="M56 66h17v30H56z"/><circle cx="69" cy="82" r="1.8" fill="#ffc65c"/></symbol>
+  <symbol id="art-tree" viewBox="0 0 100 100"><path fill="#6b4334" d="M44 84h12v12H44z"/><path fill="#17543f" d="M50 44 86 86H14z"/><path fill="#1f6b52" d="M50 28 78 64H22z"/><path fill="#2a8465" d="M50 12 70 42H30z"/><path fill="#ffc65c" d="m50 2 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><g fill="#e2505c"><circle cx="42" cy="36" r="4"/><circle cx="64" cy="58" r="4"/><circle cx="28" cy="79" r="4"/><circle cx="58" cy="78" r="4"/></g><g fill="#ffc65c"><circle cx="56" cy="32" r="3.5"/><circle cx="36" cy="57" r="3.5"/><circle cx="73" cy="80" r="3.5"/></g><circle cx="49" cy="51" r="3.5" fill="#fff4dc"/><circle cx="43" cy="72" r="3.5" fill="#fff4dc"/></symbol>
+  <symbol id="art-train" viewBox="0 0 100 100"><path fill="none" stroke="#e3ece6" stroke-width="7" stroke-linecap="round" d="M24 26c-2-8 10-8 9-16M44 10h.1" opacity=".75"/><path fill="#12281f" d="M17 34h14l-3 20h-8z"/><path fill="#b92a3a" d="M10 52h50v28H10z"/><path fill="#ffc65c" d="M22 52h5v28h-5zM42 52h5v28h-5z"/><path fill="#1f6b52" d="M56 34h34v46H56z"/><path fill="#fff" d="M52 28h42v8H52z"/><path fill="#ffe3a3" d="M64 43h18v15H64z"/><path fill="#12281f" d="M4 80h90v5H4z"/><g fill="#12281f" stroke="#ffc65c" stroke-width="3"><circle cx="22" cy="87" r="8"/><circle cx="43" cy="87" r="8"/><circle cx="74" cy="84" r="11"/></g></symbol>
+  <symbol id="art-present" viewBox="0 0 100 100"><path fill="#1f6b52" d="M18 48h64v48H18z"/><path fill="#2a8465" d="M12 36h76v16H12z"/><path fill="#ffc65c" d="M43 36h14v60H43z"/><path fill="#ffc65c" d="M50 35C34 36 20 28 26 18s22 2 24 17zM50 35c16 1 30-7 24-17s-22 2-24 17z"/><path fill="#d99a2e" d="M47 33c-9 0-17-5-14-10s12 2 14 10zM53 33c9 0 17-5 14-10s-12 2-14 10z"/><circle cx="50" cy="34" r="5" fill="#d99a2e"/></symbol>
+  <symbol id="art-cracker" viewBox="0 0 100 100"><g transform="rotate(-18 50 66)"><path fill="#1f6b52" d="M30 52h40v28H30z"/><path fill="#c93545" d="m22 60-18-10 4 8-6 8 6 8-4 8 18-10zM78 60l18-10-4 8 6 8-6 8 4 8-18-10z"/><path fill="#ffc65c" d="M22 58h8v16h-8zM70 58h8v16h-8zM30 52h4v28h-4zM66 52h4v28h-4z"/><path fill="#ffc65c" d="m50 56 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g><g stroke="#ffc65c" stroke-width="3.5" stroke-linecap="round"><path d="M50 32V18M34 34l-7-12M66 28l6-12"/></g></symbol>
+  <symbol id="art-fireworks" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="14" fill="#0c3527"/><g stroke="#f2c14e" stroke-width="4" stroke-linecap="round"><path d="M47.8 38.0 66.0 38.0"/><path d="M46.5 42.9 62.2 52.0"/><path d="M42.9 46.5 52.0 62.2"/><path d="M38.0 47.8 38.0 66.0"/><path d="M33.1 46.5 24.0 62.2"/><path d="M29.5 42.9 13.8 52.0"/><path d="M28.2 38.0 10.0 38.0"/><path d="M29.5 33.1 13.8 24.0"/><path d="M33.1 29.5 24.0 13.8"/><path d="M38.0 28.2 38.0 10.0"/><path d="M42.9 29.5 52.0 13.8"/><path d="M46.5 33.1 62.2 24.0"/></g><g stroke="#ff5d6c" stroke-width="3.5" stroke-linecap="round"><path d="M79.0 62.0 92.0 62.0"/><path d="M77.7 66.1 88.2 73.8"/><path d="M74.2 68.7 78.2 81.0"/><path d="M69.8 68.7 65.8 81.0"/><path d="M66.3 66.1 55.8 73.8"/><path d="M65.0 62.0 52.0 62.0"/><path d="M66.3 57.9 55.8 50.2"/><path d="M69.8 55.3 65.8 43.0"/><path d="M74.2 55.3 78.2 43.0"/><path d="M77.7 57.9 88.2 50.2"/></g><g stroke="#fff4dc" stroke-width="3" stroke-linecap="round"><path d="M34.5 76.0 43.0 76.0"/><path d="M33.2 79.2 39.2 85.2"/><path d="M30.0 80.5 30.0 89.0"/><path d="M26.8 79.2 20.8 85.2"/><path d="M25.4 76.0 17.0 76.0"/><path d="M26.8 72.8 20.8 66.8"/><path d="M30.0 71.5 30.0 63.0"/><path d="M33.2 72.8 39.2 66.8"/></g></symbol>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero" aria-label="The village">
+    <div class="aurora"></div>
+    <svg id="stars" aria-hidden="true"></svg>
+    <div class="moon"></div>
+    <svg class="flight" viewBox="0 0 330 84" fill="#a8703f" aria-hidden="true"><defs><g id="deer"><path d="M10 34c6-5 24-6 32-2l8-12 9 1 3 5-8 3-5 12c-2 5-8 6-14 6l10 9-3 3-14-10-10 2-12 8-3-3 9-9z"/><path fill="none" stroke="#d8b483" stroke-width="2" stroke-linecap="round" d="M53 20C50 12 46 12 44 5M50 14l-8-1M56 20c0-7 4-8 3-15M57 13l6-3"/></g></defs><use href="#deer" x="250" y="4"/><use href="#deer" x="182" y="12"/><use href="#deer" x="114" y="20"/><path fill="none" stroke="#f2c14e" stroke-width="1.6" d="M58 50 300 34"/><path fill="#e8394a" d="M2 34c7 0 10 6 11 14h38c8 0 12-5 13-12h6c1 20-7 30-22 30H22C8 66 2 52 2 34z"/><path fill="#fff4dc" d="M22 48V28c0-6 6-10 11-10l6-10 7 8-3 4c6 3 8 12 8 28z"/><path fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" d="M6 74h58c6 0 9-4 8-8M22 66v8M50 66v8"/></svg>
+    <svg id="garland" aria-hidden="true"></svg>
+
+    <div class="layer" style="--depth:-10px">
+      <svg class="land" style="height:47%" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#1c5c46" d="M0 190 150 70l90 70 170-120 150 130 120-70 190 120 150-140 170 130 130-90 120 80v220H0z"/>
+        <path fill="#d5e6da" opacity=".75" d="m150 70 48 38-26-4-20 14-22-12-22 10zM410 20l62 54-34-8-26 18-28-16-34 14zM1020 60l56 43-30-6-24 16-24-14-26 11zM680 80l40 25-24-2-18 9-20-8-20 1z"/>
+      </svg>
+      <svg class="land" style="height:46%" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><path id="pines" fill="#0f4333"/><path fill="#0f4333" d="M0 110h1440v130H0z"/></svg>
+    </div>
+    <div class="layer" style="--depth:-24px">
+      <svg class="land" style="height:42%" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <linearGradient id="far-snow" x2="0" y2="1"><stop stop-color="#cfe2d6"/><stop offset=".6" stop-color="#86b09d"/></linearGradient>
+        <path fill="url(#far-snow)" d="M0 26C180-6 330 34 520 46S860 70 1040 44s280-34 400-14v210H0z"/>
+      </svg>
+      <button class="prop" data-sound="church" aria-label="Ring the church bell" style="--x:9%;--y:32%;--w:.9;--mx:20%;--my:34%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-church"/></svg></button>
+      <button class="prop wide-only" data-sound="train" aria-label="Blow the train whistle" style="--x:48%;--y:31%;--w:.72"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-train"/></svg></button>
+      <button class="prop" data-sound="fire" aria-label="Listen to the fireside" style="--x:91%;--y:33%;--w:1.02;--mx:81%;--my:33.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-fire"/></svg></button>
+    </div>
+    <div class="layer" style="--depth:-46px">
+      <svg class="land" style="height:28%" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <linearGradient id="near-snow" x2="0" y2="1"><stop stop-color="#f7fbf6"/><stop offset=".45" stop-color="#dcebe1"/><stop offset="1" stop-color="#6f9c89"/></linearGradient>
+        <path fill="url(#near-snow)" d="M0 42C170 4 400 6 620 30s420 32 590 8 170-22 230-14v176H0z"/>
+      </svg>
+      <button class="prop" data-sound="tree" aria-label="Chime the glass tree" style="--x:69%;--y:17%;--w:2.35;--mx:50%;--my:19%;--mw:2.05"><svg viewBox="0 0 200 262" aria-hidden="true"><radialGradient id="starlight"><stop stop-color="#ffe9ae" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></radialGradient><path fill="#6b4334" d="M88 236h24v26H88z"/><path fill="#1b6149" d="M100 168L186 236Q172 249 157 236Q143 249 129 236Q114 249 100 236Q86 249 71 236Q57 249 43 236Q28 249 14 236z"/><path fill="#f4f9f3" d="M100 165L140 199q-10 -7 -18 4t-22 0t-20 -1t-20 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M35 214Q100 238 165 214"/><circle class="lamp" cx="44" cy="221" r="4.6" fill="#ffd673"/><circle class="lamp" cx="63" cy="225" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="81" cy="228" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="229" r="4.6" fill="#ffd673"/><circle class="lamp" cx="119" cy="228" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="137" cy="225" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="156" cy="221" r="4.6" fill="#ffd673"/><path fill="#1f6b52" d="M100 128L172 196Q160 209 148 196Q136 209 124 196Q112 209 100 196Q88 209 76 196Q64 209 52 196Q40 209 28 196z"/><path fill="#f4f9f3" d="M100 125L133 159q-8 -7 -15 4t-18 0t-17 -1t-17 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M45 174Q100 198 155 174"/><circle class="lamp" cx="54" cy="181" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="73" cy="186" r="4.6" fill="#ffd673"/><circle class="lamp" cx="91" cy="189" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="109" cy="189" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="127" cy="186" r="4.6" fill="#ffd673"/><circle class="lamp" cx="146" cy="181" r="4.6" fill="#fff4dc"/><path fill="#1b6149" d="M100 90L158 154Q148 167 139 154Q129 167 119 154Q110 167 100 154Q90 167 81 154Q71 167 61 154Q52 167 42 154z"/><path fill="#f4f9f3" d="M100 87L127 119q-7 -7 -12 4t-15 0t-13 -1t-13 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M56 133Q100 157 144 133"/><circle class="lamp" cx="65" cy="141" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="82" cy="146" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="148" r="4.6" fill="#ffd673"/><circle class="lamp" cx="118" cy="146" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="135" cy="141" r="4.6" fill="#ff5d6c"/><path fill="#1f6b52" d="M100 56L143 112Q136 125 129 112Q122 125 114 112Q107 125 100 112Q93 125 86 112Q78 125 71 112Q64 125 57 112z"/><path fill="#f4f9f3" d="M100 53L120 82q-5 -7 -9 4t-11 0t-10 -1t-10 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M67 93Q100 117 133 93"/><circle class="lamp" cx="75" cy="102" r="4.6" fill="#ffd673"/><circle class="lamp" cx="92" cy="108" r="4.6" fill="#fff4dc"/><circle class="lamp" cx="108" cy="108" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="125" cy="102" r="4.6" fill="#ffd673"/><path fill="#1b6149" d="M100 26L128 72Q123 85 119 72Q114 85 109 72Q105 85 100 72Q95 85 91 72Q86 85 81 72Q77 85 72 72z"/><path fill="#f4f9f3" d="M100 23L113 47q-3 -7 -6 4t-7 0t-6 -1t-6 -3z"/><path fill="none" stroke="#e0a52e" stroke-width="2.4" d="M79 56Q100 80 121 56"/><circle class="lamp" cx="86" cy="66" r="4.6" fill="#ff5d6c"/><circle class="lamp" cx="100" cy="71" r="4.6" fill="#ffd673"/><circle class="lamp" cx="114" cy="66" r="4.6" fill="#fff4dc"/><circle cx="100" cy="20" r="46" fill="url(#starlight)"/><path fill="#ffd04f" d="M100.0 3.0L104.1 14.3L116.2 14.7L106.7 22.2L110.0 33.8L100.0 27.0L90.0 33.8L93.3 22.2L83.8 14.7L95.9 14.3z"/></svg></button>
+      <button class="prop" data-sound="crunch" aria-label="Walk past the snowman" style="--x:21%;--y:19%;--w:1.05;--mx:20%;--my:20%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-crunch"/></svg></button>
+      <button class="prop" data-sound="hooves" aria-label="Call the reindeer" style="--x:39%;--y:16.5%;--w:1.05;--mx:82%;--my:20%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-hooves"/></svg></button>
+      <button class="prop" data-sound="santa" aria-label="Wake Santa" style="--x:53%;--y:14.5%;--w:1.12;--mx:31%;--my:12.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-santa"/></svg></button>
+      <button class="prop" data-sound="present" aria-label="Open a present" style="--x:82.5%;--y:14.5%;--w:.8;--mx:69%;--my:12.5%"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#art-present"/></svg></button>
+    </div>
+
+    <div class="intro">
+      <h1>Christmas Land</h1>
+      <p>A snowy village where everything makes a sound. Tap the houses, the reindeer, even the sky.</p>
+      <div class="actions">
+        <button class="btn gold" id="start">Play the music</button>
+        <a class="btn line" href="#soundboard">Open the soundboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" id="soundboard" aria-labelledby="board-title">
+    <div class="board-in">
+      <div class="desk">
+        <h2 id="board-title">A house full of sounds</h2>
+        <p>Tap a window to light it and hear who lives there.<span class="keys"> Or play with the keys shown in each window.</span></p>
+        <p id="favourite"></p>
+        <div class="actions">
+          <button class="btn gold" id="ring-all">Ring them all</button>
+          <button class="btn line" id="stop-all">Stop sounds</button>
+        </div>
+        <label class="slider">Sound volume <input id="fx-volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+        <div class="recorder">
+          <button class="btn line" id="record">Record a tune</button>
+          <p id="tune-status" role="status">Up to 20 seconds. You can add it to a wish.</p>
+          <div class="actions" id="tune-actions" hidden>
+            <button class="btn line" id="replay">Play it back</button>
+            <a class="btn gold" href="#wish">Add to a wish</a>
+          </div>
+        </div>
+      </div>
+      <div class="house">
+        <svg class="roof" viewBox="0 0 640 190" aria-hidden="true">
+          <path fill="#7d1420" d="M470 34h52v90h-52z"/><path fill="#f4f9f3" d="M462 26q34-14 68 0v16h-68z"/>
+          <path fill="#a81e2d" d="M320 26 604 190H36z"/><path fill="#f4f9f3" d="M320 0 640 176q2 16-14 14-16 4-26-8-12 4-20-10L320 40 60 172q-8 14-20 10-10 12-26 8-16 2-14-14z"/>
+          <circle cx="320" cy="122" r="33" fill="#ffce4a" stroke="#fff4dc" stroke-width="6"/><path stroke="#fff4dc" stroke-width="5" d="M320 89v66M287 122h66"/>
+        </svg>
+        <div class="walls"><div id="windows"></div></div>
+      </div>
+    </div>
+    <svg class="drift" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4f9f3" d="M0 44C160 14 330 20 500 40s300 6 470-12 320-6 470 16v30H0z"/></svg>
+  </section>
+
+  <section class="wishes" id="wish" aria-labelledby="wish-title">
+    <div class="wishes-in">
+      <div>
+        <h2 id="wish-title">Hang a wish</h2>
+        <p>Everyone who visits can read it.</p>
+        <form id="wish-form">
+          <label for="name">Your name</label>
+          <input id="name" name="name" maxlength="24" autocomplete="given-name" required>
+          <label for="text">Your wish</label>
+          <textarea id="text" name="text" maxlength="140" required aria-describedby="left"></textarea>
+          <small id="left">140 characters left</small>
+          <small id="attached">Want music with it? Record a tune on the soundboard first.</small>
+          <button class="btn">Hang my wish</button>
+          <p id="wish-result" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <p id="wishes-state" role="status">Loading wishes.</p>
+        <ul id="wishes" aria-label="Wishes from visitors"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="countdown"></p>
+  <p>Your browser makes every sound as you play. The carols are traditional and in the public domain.</p>
+</footer>
+
+<section class="player" aria-label="Music player">
+  <div id="progress"></div>
+  <button id="previous" aria-label="Previous carol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button>
+  <button id="play" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true" class="play-icon"><path d="M7 4v16l13-8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="pause-icon"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <button id="next" aria-label="Next carol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5v14l10-7z"/></svg></button>
+  <span id="title" aria-live="polite">Jingle Bells</span>
+  <label class="slider"><span>Music volume</span> <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+</section>
+</body>
+</html>
